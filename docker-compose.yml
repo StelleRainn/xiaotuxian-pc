@@ -1,0 +1,17 @@
+services:
+  xiaotuxian-pc:
+    image: crpi-wwifswyqz8bp8ddb.cn-wulanchabu.personal.cr.aliyuncs.com/stellerainn/xiaotuxian-pc:frontend-latest
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xiaotuxian-pc
+    restart: always
+    expose:
+      - "80"
+    networks:
+      - portfolio-public
+
+networks:
+  portfolio-public:
+    external: true
